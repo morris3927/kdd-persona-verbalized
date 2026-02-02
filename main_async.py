@@ -45,8 +45,8 @@ async def main_async():
     parser.add_argument(
         '--exp',
         choices=['tabular', 'template', 'llm', 'all'],
-        default='tabular',
-        help='選擇要執行的實驗 (預設: tabular，目前只支援 tabular)'
+        default='all',
+        help='選擇要執行的實驗 (預設: all)'
     )
     parser.add_argument(
         '--sample',
@@ -127,10 +127,12 @@ async def main_async():
     # 執行實驗
     all_metrics = {}
     
-    if args.exp == 'tabular':
+    if args.exp == 'all' or args.exp == 'tabular':
         print("\n" + "="*70)
         print("🚀 開始執行實驗 1: Tabular (非同步)")
         print("="*70)
+        
+        from experiments.exp1_tabular_async import run_tabular_experiment_async
         
         metrics_tabular = await run_tabular_experiment_async(
             data_loader=data_loader,
@@ -143,9 +145,60 @@ async def main_async():
         )
         all_metrics['Tabular'] = metrics_tabular
     
-    else:
-        print(f"\n⚠️  目前非同步版本只支援 Tabular 實驗")
-        print(f"    Template 和 LLM-Persona 實驗請使用同步版本 (main.py)")
+    if args.exp == 'all' or args.exp == 'template':
+        print("\n" + "="*70)
+        print("🚀 開始執行實驗 2: Template-Persona (非同步)")
+        print("="*70)
+        
+        from experiments.exp2_template_persona_async import run_template_persona_experiment_async
+        
+        metrics_template = await run_template_persona_experiment_async(
+            data_loader=data_loader,
+            prompt_builder=prompt_builder,
+            llm_client=llm_client,
+            evaluator=evaluator,
+            output_csv=str(results_dir / 'exp2_template_results.csv'),
+            output_metrics=str(results_dir / 'exp2_template_metrics.json'),
+            batch_size=args.batch
+        )
+        all_metrics['Template-Persona'] = metrics_template
+    
+    if args.exp == 'all' or args.exp == 'llm':
+        print("\n" + "="*70)
+        print("🚀 開始執行實驗 3: LLM-Persona (非同步)")
+        print("="*70)
+        
+        from experiments.exp3_llm_persona_async import run_llm_persona_experiment_async
+        
+        metrics_llm = await run_llm_persona_experiment_async(
+            data_loader=data_loader,
+            prompt_builder=prompt_builder,
+            llm_client=llm_client,
+            evaluator=evaluator,
+            output_csv=str(results_dir / 'exp3_llm_results.csv'),
+            output_metrics=str(results_dir / 'exp3_llm_metrics.json'),
+            batch_size=args.batch
+        )
+        all_metrics['LLM-Persona'] = metrics_llm
+    
+    # 比較結果
+    if args.exp == 'all' and len(all_metrics) > 1:
+        print(f"\n{'='*70}\n📊 實驗結果比較\n{'='*70}")
+        
+        comparison_data = []
+        for exp_name, metrics in all_metrics.items():
+            comparison_data.append({
+                'Experiment': exp_name,
+                'Accuracy': f"{metrics['accuracy']:.3f}",
+                'MAE': f"{metrics['mae']:.3f}",
+                'F1 (Macro)': f"{metrics['f1_macro']:.3f}",
+                'Valid Predictions': f"{metrics['valid_predictions']}/{metrics['total_predictions']}"
+            })
+        
+        import pandas as pd
+        df_comparison = pd.DataFrame(comparison_data)
+        print(df_comparison.to_string(index=False))
+        print(f"\n{'='*70}")
     
     print(f"\n✅ 所有實驗完成！")
     print(f"📁 結果儲存於: {results_dir}")

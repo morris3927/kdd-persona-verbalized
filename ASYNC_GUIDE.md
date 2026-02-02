@@ -6,10 +6,10 @@
 
 ### 效能比較
 
-| 模式 | 200 位受試者 (2000 次預測) | 加速比 |
+| 模式 | 200 位受試者 (6000 次預測) | 加速比 |
 |------|---------------------------|--------|
-| **同步** | ~30-40 分鐘 | 1x |
-| **非同步 (併發 16)** | ~10-15 分鐘 | **2-3x** ⚡ |
+| **同步** | ~2-3 小時 | 1x |
+| **非同步 (併發 16)** | ~40-60 分鐘 | **2-3x** ⚡ |
 
 ## 📋 使用方式
 
@@ -22,26 +22,41 @@ pip install aiohttp
 ### 2. 執行非同步實驗
 
 ```bash
-# 使用預設併發數 (16)
-python main_async.py --exp tabular --sample 200
+# 執行全部 3 個實驗（預設）
+python main_async.py --exp all --sample 200 --batch 16
 
-# 自訂併發數
-python main_async.py --exp tabular --sample 200 --batch 32
+# 只執行單一實驗
+python main_async.py --exp tabular --sample 200 --batch 16
+python main_async.py --exp template --sample 200 --batch 16
+python main_async.py --exp llm --sample 200 --batch 16
 
 # 小規模測試
-python main_async.py --exp tabular --sample 10 --batch 16
+python main_async.py --exp all --sample 10 --batch 16
 ```
 
-### 3. 參數說明
+### 3. 背景執行（推薦）
+
+```bash
+# 使用 nohup 背景執行，輸出緩衝關閉
+nohup python -u main_async.py --exp all --sample 200 --batch 16 > experiment_async.log 2>&1 &
+
+# 查看即時輸出
+tail -f experiment_async.log
+
+# 監控進度（查看 CSV 行數）
+watch -n 5 'wc -l results/*_async/*.csv'
+```
+
+### 4. 參數說明
 
 ```bash
 python main_async.py --help
 
 參數:
-  --exp {tabular}        實驗類型（目前只支援 tabular）
-  --sample N             受測者數量（預設: 200）
-  --country CODE         國家代碼（預設: UA）
-  --batch N              批次大小/併發數（預設: 16）
+  --exp {tabular,template,llm,all}  實驗類型（預設: all）
+  --sample N                        受測者數量（預設: 200）
+  --country CODE                    國家代碼（預設: UA）
+  --batch N                         批次大小/併發數（預設: 16）
 ```
 
 ## ⚙️ 併發數建議
