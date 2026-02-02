@@ -1,5 +1,35 @@
 # 快速開始指南
 
+## 🚀 從零開始
+
+### 1. Clone 專案
+
+```bash
+# Clone 專案
+git clone https://github.com/morris3927/kdd-persona-verbalized.git
+cd kdd-persona-verbalized
+```
+
+### 2. 建立虛擬環境
+
+```bash
+# 建立虛擬環境
+python3 -m venv venv
+
+# 啟動虛擬環境
+source venv/bin/activate  # macOS/Linux
+# 或
+venv\Scripts\activate     # Windows
+```
+
+### 3. 安裝依賴套件
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
 ## ✅ 已完成設定
 
 專案架構已建立完成，包含：

@@ -2,6 +2,37 @@
 
 這是一個用於測試不同輸入表徵對 LLM 態度預測影響的實驗框架。
 
+## 🚀 快速開始
+
+```bash
+# 1. Clone 專案
+git clone https://github.com/morris3927/kdd-persona-verbalized.git
+cd kdd-persona-verbalized
+
+# 2. 建立虛擬環境
+python3 -m venv venv
+source venv/bin/activate  # macOS/Linux
+
+# 3. 安裝依賴
+pip install -r requirements.txt
+
+# 4. 設定 API Key（選擇一種）
+# 選項 A: 使用 Gemini
+echo "GEMINI_API_KEY=your_api_key_here" > .env
+
+# 選項 B: 使用自訂端點（編輯 config/experiment_config.json）
+
+# 5. 測試 API 連接
+python test_api.py
+
+# 6. 執行實驗
+python main.py --exp all --sample 10
+```
+
+詳細說明請參考 [QUICKSTART.md](QUICKSTART.md)
+
+---
+
 ## 📋 實驗設計
 
 使用 **交叉驗證 (Cross-Validation)** 的方式進行 **交叉預測 (Cross-Prediction)**：
