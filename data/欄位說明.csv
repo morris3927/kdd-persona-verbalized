@@ -1,0 +1,44 @@
+name,中文欄位名稱,中文欄位解釋,description,數值型態,數值介紹
+name,資料集標題,此筆紀錄所屬資料集的標題名稱,name - Title of dataset,,
+essround,ESS輪次,此筆紀錄隸屬的歐洲社會調查（ESS）第幾輪調查,essround - ESS round,,
+edition,版本,此資料檔的版本或版次識別,edition - Edition,,
+proddate,資料生產日期,該份資料集產出與整合的具體日期。,Production date,數值型,資料生產的日期標記。
+idno,受訪者編號,每一位受訪者的唯一識別號碼。,Respondent's identification number,數值型,唯一識別 ID。
+cntry,國家,受訪者所屬的國家代碼。,Country,類別型,"兩位字母代碼（如 AT:奧地利, BE:比利時, DE:德國等）。"
+mdlswgt,藥物減重贊成度,您是否贊成原本健康的人使用藥物來減輕體重？,Approve if healthy people use medicines to loose weight,量表型,1:非常贊成 ~ 5:非常不贊成；7-9:遺漏值。
+mdhair,藥物治禿贊成度,您是否贊成原本健康的人使用藥物來減少掉髮？,Approve if healthy people use medicines to reduce hair loss,量表型,1:非常贊成 ~ 5:非常不贊成；7-9:遺漏值。
+mdmemo,藥物增強記憶贊成度,您是否贊成原本健康的人使用藥物來增強記憶力？,Approve if healthy people use medicines to improve memory,量表型,1:非常贊成 ~ 5:非常不贊成；7-9:遺漏值。
+mdhappy,藥物增進快樂贊成度,您是否贊成原本健康的人使用藥物來讓自己感覺更快樂？,Approve if healthy people use medicines to feel happier,量表型,1:非常贊成 ~ 5:非常不贊成；7-9:遺漏值。
+mdsexlf,藥物改善性生活贊成度,您是否贊成原本健康的人使用藥物來改善性生活？,Approve if healthy people use medicines to improve sex life,量表型,1:非常贊成 ~ 5:非常不贊成；7-9:遺漏值。
+hltherb,草藥使用頻率,當您有健康問題時，使用草藥療法（如草藥補品）的頻率？,"Use herbal remedies if health problem, how often",量表型,1:從不 ~ 5:總是；6:無健康問題。
+mdsdeff,藥物副作用擔憂度,當醫生為您開立處方藥時，您擔心副作用的頻率？,"When prescribed medicine, how often worry about side effects",量表型,1:從不 ~ 5:總是；6:不使用處方藥。
+prfmddc,處方藥偏好度,有健康問題時，偏好醫生開立的藥物而非自行購買藥物的頻率？,"When health problem, how often prefer medicine prescribed by doctor",量表型,1:從不 ~ 5:總是；6:無健康問題。
+ddprsmd,新處方遵醫囑行為,上次醫生開立新藥時，您的處理方式（如是否準時服用）。,Did last time doctor prescribed medicine you not had before,類別型,"1:未領藥, 2:領了沒吃, 3:有吃但未按醫囑, 4:完全按醫囑, 6:未曾有處方。"
+usmdprs,是否定期服藥,您目前是否正在定期服用任何醫生開立的藥物？,Regularly taking pills or use medication prescribed for you,類別型,"1:是, 2:否。"
+usmprse,使用他人藥物頻率,過去五年內，您服用他人處方藥物的頻率？,"Used medicine prescribed for someone else, how often last 5 years",量表型,"1:4次以上, 2:2-3次, 3:1次, 4:不曾發生。"
+advsthr,喉嚨痛首選諮詢對象,若喉嚨非常痛，您首先會向誰尋求建議或治療？,Who would you go to first for advise/treatment if very sore throat,類別型,"1:沒人, 2:親友, 3:藥劑師, 4:醫生, 5:護士, 6:網路, 8:其他。"
+prcsthr,喉嚨痛首選輔助療法,承上題，若選擇其他治療者，具體是什麼類型的從業者？,Other practitioner go to first for advise/treatment if very sore throat,類別型,"1:針灸, 2:中藥, 3:整脊/整骨, 4:草藥/順勢療法, 7:物理治療等。"
+advhach,頭痛首選諮詢對象,若嚴重頭痛，您首先會向誰尋求建議或治療？,Who would you go to first for advise/treatment if serious headache,類別型,"1:沒人, 2:親友, 3:藥劑師, 4:醫生, 5:護士, 6:網路, 8:其他。"
+prchach,頭痛首選輔助療法,延續頭痛諮詢問題，若選擇「其他醫療從業者」，具體指哪類療法（如針灸、中藥等）。,Other practitioner to first for advise/treatment if serious headache,類別型,"1:針灸, 2:中藥, 3:整脊/整骨, 4:草藥/順勢療法, 7:物理治療等；66:不適用。"
+advslep,睡眠問題諮詢對象,若有嚴重睡眠問題，您首先會向誰尋求諮詢？,Who would go to first for advise/treatment if serious sleeping problem,類別型,"1:沒人, 2:親友, 3:藥劑師, 4:醫生, 5:護士, 6:網路, 8:其他。"
+prcslep,睡眠問題首選輔助療法,延續睡眠問題諮詢，若選擇「其他從業者」，具體指哪類輔助療法。,Other practitioner to first for advise/treatment if serious sleeping problem,類別型,"1:針灸, 2:中藥, 3:整脊/整骨, 4:草藥/順勢療法, 7:物理治療等；66:不適用。"
+advbach,背痛諮詢對象,若有嚴重背痛，您首先會向誰尋求諮詢？,Who would you go to first for advise/treatment if serious backache,類別型,"1:沒人, 2:親友, 3:藥劑師, 4:醫生, 5:護士, 6:網路, 8:其他。"
+prcbach,背痛首選輔助療法,延續背痛諮詢問題，若選擇「其他從業者」，具體指哪類輔助療法。,Other practitioner to first for advise/treatment if serious backache,類別型,"1:針灸, 2:中藥, 3:整脊/整骨, 4:草藥/順勢療法, 7:物理治療等；66:不適用。"
+chsrgp,家庭醫生選擇權感,您是否覺得在選擇固定的家庭醫生（GP）時有足夠的選擇權？,Feel that have choice in choosing regular general practitioner/doctor,類別型,"1:足夠的選擇, 2:不夠。"
+prfsmdc,單一醫生看診偏好,您偏好所有小病都看同一個醫生，還是針對不同問題看不同醫生？,Prefer same doctor for all everyday health problems,類別型,"1:偏好同一位, 2:偏好不同位, 3:無所謂。"
+tmcnsdc,過去一年看診次數,過去 12 個月內，您因個人健康諮詢醫生（含專科與 GP）的次數。,"Consulted doctor/specialist/GP, how many times last 12 months",數值型/量表型,"1:從未, 2:1-2次, 3:3-5次, 4:6-10次, 5:10次以上。"
+illcure,疾病自癒觀念,是否認同「大多數疾病不需要看醫生也會痊癒」？,Most illnesses cure themselves without having to visit doctor,量表型,1:非常同意 ~ 5:非常不同意。
+pplcure,感冒自癒觀念,是否認同「當患有感冒等疾病時，人們可以自癒」？,People can cure themselves when suffer from illness like common cold,量表型,1:非常同意 ~ 5:非常不同意。
+pprlydc,過度依賴醫生觀念,是否認同「人們過度依賴醫生而非靠自己保持健康」？,People rely too much on doctors rather than themselves to keep healthy,量表型,1:非常同意 ~ 5:非常不同意。
+psmdcpr,需求導向處方觀念,是否認同「當人們確定自己需要的藥物時，醫生應直接開立」？,"When people sure of medicine need, doctor should prescribe it for them",量表型,1:非常同意 ~ 5:非常不同意。
+follwdc,遵從醫囑權威觀念,是否認同「最好聽從醫生的吩咐」？,It is best to follow doctors' orders,量表型,1:非常同意 ~ 5:非常不同意。
+dsplvpr,無處方失望感,是否認同「離開診所時若沒拿到處方箋會感到有點失望」？,Generally feel disappointed when leave doctor without prescription,量表型,1:非常同意 ~ 5:非常不同意。
+dckptrt,醫生隱瞞真相感受,您認為醫生在多大程度上對病人隱瞞真相？,Doctors keep whole truth from patients,量表型,1:從不 ~ 5:總是。
+dctreql,醫患平等感受,您認為家庭醫生（GP）在多大程度上將病人視為平等？,Regular general practitioner/doctor treat patients as equals,量表型,1:從不 ~ 5:總是。
+dcdisc,醫療討論參與感,您認為醫生在決定治療方案前，討論病情的頻率？,Doctors discuss treatment with patient before they decide,量表型,1:從不 ~ 5:總是。
+ptnrlcq,病人提問意願感受,您認為病人是否會因為猶豫而不敢向醫生詢問想問的問題？,Patients are reluctant to ask doctor questions they would like to,量表型,1:從不 ~ 5:總是。
+dcadmms,醫生認錯意願感受,您認為醫生在多大程度上願意向病人承認自己的錯誤？,Doctors are willing to admit mistakes to their patients,量表型,1:從不 ~ 5:總是。
+dcdfcwr,醫生語意難解度,您認為醫生使用令病人難以理解的專業術語的頻率？,Doctors use words that patients find difficult to understand,量表型,1:從不 ~ 5:總是。
+dweight,設計權數,用於調整抽樣誤差的權重數值。,Design weight,數值型,連續數值。
+pspwght,後分層權數,包含設計權數在內的後分層權重。,Post-stratification weight including design weight,數值型,連續數值。
+pweight,人口規模權數,用於跨國分析時的人口規模調整權重。,Population size weight,數值型,連續數值。

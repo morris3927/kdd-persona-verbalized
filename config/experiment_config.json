@@ -1,0 +1,9 @@
+{
+    "sample_size": 200,
+    "country": "UA",
+    "delay": 0.5,
+    "provider": "custom",
+    "custom_endpoint": "http://192.168.1.100:11434/v1/chat/completions",
+    "custom_model": "gpt-oss:120b",
+    "gemini_model": "gemini-2.5-flash"
+}

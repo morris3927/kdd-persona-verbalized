@@ -1,0 +1,42 @@
+{
+  "mdlswgt": {
+    "english_description": "Approve if healthy people use medicines to loose weight",
+    "chinese_description": "藥物減重贊成度"
+  },
+  "mdmemo": {
+    "english_description": "Approve if healthy people use medicines to improve memory",
+    "chinese_description": "藥物增強記憶贊成度"
+  },
+  "mdsexlf": {
+    "english_description": "Approve if healthy people use medicines to improve sex life",
+    "chinese_description": "藥物改善性生活贊成度"
+  },
+  "illcure": {
+    "english_description": "Most illnesses cure themselves without having to visit doctor",
+    "chinese_description": "疾病自癒觀念"
+  },
+  "pplcure": {
+    "english_description": "People can cure themselves when suffer from illness like common cold",
+    "chinese_description": "感冒自癒觀念"
+  },
+  "pprlydc": {
+    "english_description": "People rely too much on doctors rather than themselves to keep healthy",
+    "chinese_description": "過度依賴醫生觀念"
+  },
+  "follwdc": {
+    "english_description": "It is best to follow doctors' orders",
+    "chinese_description": "遵從醫囑權威觀念"
+  },
+  "dsplvpr": {
+    "english_description": "Generally feel disappointed when leave doctor without prescription",
+    "chinese_description": "無處方失望感"
+  },
+  "dctreql": {
+    "english_description": "Regular general practitioner/doctor treat patients as equals",
+    "chinese_description": "醫患平等感受"
+  },
+  "dcdisc": {
+    "english_description": "Doctors discuss treatment with patient before they decide",
+    "chinese_description": "醫療討論參與感"
+  }
+}

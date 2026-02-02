@@ -1,0 +1,4497 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        html {
+            max-width: 70ch;
+            /* larger spacing on larger screens, very small spacing on tiny screens */
+            padding: calc(1vmin + .5rem);
+            /* shorthand for margin-left/margin-right */
+            margin-inline: auto;
+            /* fluid sizing: https://frontaid.io/blog/fluid-typography-2d-css-locks-clamp/ */
+            font-size: clamp(1em, 0.909em + 0.45vmin, 1.25em);
+            /* use system font stack: https://developer.mozilla.org/en-US/docs/Web/CSS/font-family */
+            font-family: system-ui;
+            --font-size-x-small: 0.8rem;
+            --font-size-small: 1rem;
+            --font-size-medium: 1.3rem;
+            --font-size-large: 1.65rem;
+            --font-size-x-large: 2.4rem;
+            --space-xx-small: 0.25rem;
+            --space-x-small: 0.5rem;
+            --space-small: 1rem;
+            --space-medium: 1.5rem;
+            --space-large: 3rem;
+            --space-x-large: 4rem;
+            --space-xx-large: 6rem;
+            --space-xxx-large: 8rem;
+            --divider-line: 1px dashed var(--color-light-gray);
+            --outline-width: 3px;
+        }
+
+        /* increase line-height for everything except headings */
+        body :not(:is(h1, h2, h3, h4, h5, h6)) {
+            line-height: 1.75;
+        }
+
+        /*
+        .var-header {
+            position: sticky;
+            top: 10px;
+        } */
+        .variable-meta-string {
+            margin-top: var(--space-small);
+            margin-bottom: 0;
+            font-size: var(--font-size-x-small);
+        }
+
+        .data-table {
+            margin-left: 0;
+            margin-bottom: 0;
+            margin-top: var(--space-small);
+            margin-left: var(--space-small);
+            font-size: var(--font-size-x-small);
+            display: block;
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .data-table table {
+            border-collapse: collapse;
+            font-size: var(--font-size-x-small);
+        }
+
+        .data-table thead {
+            border-bottom: 2px solid var(--color-black);
+            display: table-header-group;
+            vertical-align: middle;
+            border-color: inherit;
+        }
+
+        .data-table th {
+            padding-bottom: var(--space-x-small);
+            padding-right: var(--space-small);
+            padding-bottom: var(--space-xx-small);
+            padding-top: var(--space-xx-small);
+            text-align: left;
+        }
+
+    </style>
+    <title>Codebook</title>
+</head>
+
+
+
+
+
+<body>
+    <h1>Codebook</h1>
+    <h2>Datafile</h2>
+    
+        
+    <h3>ESS2 - integrated file, edition 3.6 (Italy not included)</h3>
+    
+        
+        <p><a href="https://doi.org/10.21338/ess2e03_6" target=”_blank”>doi:10.21338/ess2e03_6</a></p>
+    
+        
+    
+
+    <h2>Variables</h2>
+    <ul class="toc-list">
+        
+        
+        <li>
+            <a href="#name">
+                <span>name</span>
+                
+                <span> - Title of dataset</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#essround">
+                <span>essround</span>
+                
+                <span> - ESS round</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#edition">
+                <span>edition</span>
+                
+                <span> - Edition</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#proddate">
+                <span>proddate</span>
+                
+                <span> - Production date</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#idno">
+                <span>idno</span>
+                
+                <span> - Respondent's identification number</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#cntry">
+                <span>cntry</span>
+                
+                <span> - Country</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdlswgt">
+                <span>mdlswgt</span>
+                
+                <span> - Approve if healthy people use medicines to loose weight</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdhair">
+                <span>mdhair</span>
+                
+                <span> - Approve if healthy people use medicines to reduce hair loss</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdmemo">
+                <span>mdmemo</span>
+                
+                <span> - Approve if healthy people use medicines to improve memory</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdhappy">
+                <span>mdhappy</span>
+                
+                <span> - Approve if healthy people use medicines to feel happier</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdsexlf">
+                <span>mdsexlf</span>
+                
+                <span> - Approve if healthy people use medicines to improve sex life</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#hltherb">
+                <span>hltherb</span>
+                
+                <span> - Use herbal remedies if health problem, how often</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#mdsdeff">
+                <span>mdsdeff</span>
+                
+                <span> - When prescribed medicine, how often worry about side effects</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prfmddc">
+                <span>prfmddc</span>
+                
+                <span> - When health problem, how often prefer medicine prescribed by doctor</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#ddprsmd">
+                <span>ddprsmd</span>
+                
+                <span> - Did last time doctor prescribed medicine you not had before</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#usmdprs">
+                <span>usmdprs</span>
+                
+                <span> - Regularly taking pills or use medication prescribed for you</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#usmprse">
+                <span>usmprse</span>
+                
+                <span> - Used medicine prescribed for someone else, how often last 5 years</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#advsthr">
+                <span>advsthr</span>
+                
+                <span> - Who would you go to first for advise/treatment if very sore throat</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prcsthr">
+                <span>prcsthr</span>
+                
+                <span> - Other practitioner go to first for advise/treatment if very sore throat</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#advhach">
+                <span>advhach</span>
+                
+                <span> - Who would you go to first for advise/treatment if serious headache</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prchach">
+                <span>prchach</span>
+                
+                <span> - Other practitioner to first for advise/treatment if serious headache</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#advslep">
+                <span>advslep</span>
+                
+                <span> - Who would go to first for advise/treatment if serious sleeping problem</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prcslep">
+                <span>prcslep</span>
+                
+                <span> - Other practitioner to first for advise/treatment if serious sleeping problem</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#advbach">
+                <span>advbach</span>
+                
+                <span> - Who would you go to first for advise/treatment if serious backache</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prcbach">
+                <span>prcbach</span>
+                
+                <span> - Other practitioner to first for advise/treatment if serious backache</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#chsrgp">
+                <span>chsrgp</span>
+                
+                <span> - Feel that have choice in choosing regular general practitioner/doctor</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#prfsmdc">
+                <span>prfsmdc</span>
+                
+                <span> - Prefer same doctor for all everyday health problems</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#tmcnsdc">
+                <span>tmcnsdc</span>
+                
+                <span> - Consulted doctor/specialist/GP, how many times last 12 months</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#illcure">
+                <span>illcure</span>
+                
+                <span> - Most illnesses cure themselves without having to visit doctor</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#pplcure">
+                <span>pplcure</span>
+                
+                <span> - People can cure themselves when suffer from illness like common cold</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#pprlydc">
+                <span>pprlydc</span>
+                
+                <span> - People rely too much on doctors rather than themselves to keep healthy</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#psmdcpr">
+                <span>psmdcpr</span>
+                
+                <span> - When people sure of medicine need, doctor should prescribe it for them</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#follwdc">
+                <span>follwdc</span>
+                
+                <span> - It is best to follow doctors' orders</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dsplvpr">
+                <span>dsplvpr</span>
+                
+                <span> - Generally feel disappointed when leave doctor without prescription</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dckptrt">
+                <span>dckptrt</span>
+                
+                <span> - Doctors keep whole truth from patients</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dctreql">
+                <span>dctreql</span>
+                
+                <span> - Regular general practitioner/doctor treat patients as equals</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dcdisc">
+                <span>dcdisc</span>
+                
+                <span> - Doctors discuss treatment with patient before they decide</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#ptnrlcq">
+                <span>ptnrlcq</span>
+                
+                <span> - Patients are reluctant to ask doctor questions they would like to</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dcadmms">
+                <span>dcadmms</span>
+                
+                <span> - Doctors are willing to admit mistakes to their patients</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dcdfcwr">
+                <span>dcdfcwr</span>
+                
+                <span> - Doctors use words that patients find difficult to understand</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#dweight">
+                <span>dweight</span>
+                
+                <span> - Design weight</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#pspwght">
+                <span>pspwght</span>
+                
+                <span> - Post-stratification weight including design weight</span>
+                
+            </a>
+        </li>
+        
+        
+        <li>
+            <a href="#pweight">
+                <span>pweight</span>
+                
+                <span> - Population size weight (must be combined with dweight or pspwght)</span>
+                
+            </a>
+        </li>
+        
+
+    </ul>
+
+    
+    
+    <div>
+        <h3 id="name">name </h3>
+        
+            
+                <div>Title of dataset</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="essround">essround </h3>
+        
+            
+                <div>ESS round</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="edition">edition </h3>
+        
+            
+                <div>Edition</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="proddate">proddate </h3>
+        
+            
+                <div>Production date</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="idno">idno </h3>
+        
+            
+                <div>Respondent's identification number</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="cntry">cntry </h3>
+        
+            
+                <div>Country</div>
+            
+            
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">AL</td>
+                            
+                            <td>Albania</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">AT</td>
+                            
+                            <td>Austria</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">BE</td>
+                            
+                            <td>Belgium</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">BG</td>
+                            
+                            <td>Bulgaria</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">CH</td>
+                            
+                            <td>Switzerland</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">CY</td>
+                            
+                            <td>Cyprus</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">CZ</td>
+                            
+                            <td>Czechia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">DE</td>
+                            
+                            <td>Germany</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">DK</td>
+                            
+                            <td>Denmark</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">EE</td>
+                            
+                            <td>Estonia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">ES</td>
+                            
+                            <td>Spain</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">FI</td>
+                            
+                            <td>Finland</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">FR</td>
+                            
+                            <td>France</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">GB</td>
+                            
+                            <td>United Kingdom</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">GE</td>
+                            
+                            <td>Georgia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">GR</td>
+                            
+                            <td>Greece</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">HR</td>
+                            
+                            <td>Croatia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">HU</td>
+                            
+                            <td>Hungary</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">IE</td>
+                            
+                            <td>Ireland</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">IS</td>
+                            
+                            <td>Iceland</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">IL</td>
+                            
+                            <td>Israel</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">IT</td>
+                            
+                            <td>Italy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">LT</td>
+                            
+                            <td>Lithuania</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">LU</td>
+                            
+                            <td>Luxembourg</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">LV</td>
+                            
+                            <td>Latvia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">ME</td>
+                            
+                            <td>Montenegro</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">MK</td>
+                            
+                            <td>North Macedonia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">NL</td>
+                            
+                            <td>Netherlands</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">NO</td>
+                            
+                            <td>Norway</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">PL</td>
+                            
+                            <td>Poland</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">PT</td>
+                            
+                            <td>Portugal</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">RO</td>
+                            
+                            <td>Romania</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">RS</td>
+                            
+                            <td>Serbia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">RU</td>
+                            
+                            <td>Russian Federation</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">SE</td>
+                            
+                            <td>Sweden</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">SI</td>
+                            
+                            <td>Slovenia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">SK</td>
+                            
+                            <td>Slovakia</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">TR</td>
+                            
+                            <td>Turkey</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">UA</td>
+                            
+                            <td>Ukraine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">XK</td>
+                            
+                            <td>Kosovo</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdlswgt">mdlswgt </h3>
+        
+            
+                <div>Approve if healthy people use medicines to loose weight</div>
+            
+            
+                <div class="variable-meta-string"> CARD 24</div>
+            
+            
+                <div class="variable-meta-string"> How much do you approve or disapprove if otherwise healthy people use medicines to.....lose weight?</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Strongly approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither approve nor disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Strongly disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdhair">mdhair </h3>
+        
+            
+                <div>Approve if healthy people use medicines to reduce hair loss</div>
+            
+            
+                <div class="variable-meta-string"> CARD 24</div>
+            
+            
+                <div class="variable-meta-string"> How much do you approve or disapprove if otherwise healthy people use medicines to..... reduce hair loss?</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Strongly approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither approve nor disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Strongly disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdmemo">mdmemo </h3>
+        
+            
+                <div>Approve if healthy people use medicines to improve memory</div>
+            
+            
+                <div class="variable-meta-string"> CARD 24</div>
+            
+            
+                <div class="variable-meta-string"> How much do you approve or disapprove if otherwise healthy people use medicines to.....improve their memory?</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Strongly approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither approve nor disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Strongly disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdhappy">mdhappy </h3>
+        
+            
+                <div>Approve if healthy people use medicines to feel happier</div>
+            
+            
+                <div class="variable-meta-string"> CARD 24</div>
+            
+            
+                <div class="variable-meta-string"> How much do you approve or disapprove if otherwise healthy people use medicines to... ...feel happier?</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Strongly approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither approve nor disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Strongly disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdsexlf">mdsexlf </h3>
+        
+            
+                <div>Approve if healthy people use medicines to improve sex life</div>
+            
+            
+                <div class="variable-meta-string"> CARD 24</div>
+            
+            
+                <div class="variable-meta-string"> How much do you approve or disapprove if otherwise healthy people use medicines to.....improve their sex life?</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Strongly approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Approve</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither approve nor disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Strongly disapprove</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="hltherb">hltherb </h3>
+        
+            
+                <div>Use herbal remedies if health problem, how often</div>
+            
+            
+                <div class="variable-meta-string"> CARD 25</div>
+            
+            
+                <div class="variable-meta-string"> When you have a health problem, how often do you use herbal remedies?</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Don't have health problem</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="mdsdeff">mdsdeff </h3>
+        
+            
+                <div>When prescribed medicine, how often worry about side effects</div>
+            
+            
+                <div class="variable-meta-string"> STILL CARD 25</div>
+            
+            
+                <div class="variable-meta-string"> When you are prescribed a medicine, how often do you worry about side effects?</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Don't use prescribed medicine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prfmddc">prfmddc </h3>
+        
+            
+                <div>When health problem, how often prefer medicine prescribed by doctor</div>
+            
+            
+                <div class="variable-meta-string"> STILL CARD 25</div>
+            
+            
+                <div class="variable-meta-string"> When you have a health problem, how often do you prefer a medicine prescribed by a medical doctor as opposed to one that you can just buy or one that is recommended by some other practitioner?</div>
+            
+            
+                <div class="variable-meta-string"> Please use this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Don't have health problem</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="ddprsmd">ddprsmd </h3>
+        
+            
+                <div>Did last time doctor prescribed medicine you not had before</div>
+            
+            
+                <div class="variable-meta-string"> CARD 26</div>
+            
+            
+                <div class="variable-meta-string"> Please think back to the last time a doctor prescribed you a medicine you had not had before. Which statement on the card comes closest to what you did with this prescription?</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Didn't collect from pharmacy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Collected but didn't use</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Used but not exactly as prescribed</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Used exactly as prescribed</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Can't remember last occasion</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Never had prescription from doctor</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Other answer</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="usmdprs">usmdprs </h3>
+        
+            
+                <div>Regularly taking pills or use medication prescribed for you</div>
+            
+            
+            
+                <div class="variable-meta-string"> Are you regularly taking any pills or using any medication prescribed for you?</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Yes</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>No</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="usmprse">usmprse </h3>
+        
+            
+                <div>Used medicine prescribed for someone else, how often last 5 years</div>
+            
+            
+                <div class="variable-meta-string"> CARD 27</div>
+            
+            
+                <div class="variable-meta-string"> Many people occasionally use medicine prescribed for somebody else. In the last 5 years, how often have you taken or used a prescribed medicine that was prescribed for someone else?</div>
+            
+            
+                <div class="variable-meta-string"> Please use this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Four times or more</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Two or three times</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Once</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Not in last 5 years</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="advsthr">advsthr </h3>
+        
+            
+                <div>Who would you go to first for advise/treatment if very sore throat</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28</div>
+            
+            
+                <div class="variable-meta-string"> Suppose you had a very sore throat. Who, if anyone, would you go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Nobody</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Friends or family</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Pharmacist/chemist/drug store</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Doctor</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Nurse</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Internet/web</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Medical helpline</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prcsthr">prcsthr </h3>
+        
+            
+                <div>Other practitioner go to first for advise/treatment if very sore throat</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28a</div>
+            
+            
+                <div class="variable-meta-string"> Which if any of these types of practitioner do you think you would go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card?</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Acupuncture or acupressure</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Chinese medicine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Chiropractic or osteopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Herbal treatment or homeopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Hypnotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Massage therapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Physiotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Reflexology</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">66</td>
+                            
+                            <td>Not applicable*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="advhach">advhach </h3>
+        
+            
+                <div>Who would you go to first for advise/treatment if serious headache</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28</div>
+            
+            
+                <div class="variable-meta-string"> Suppose now that you had a serious headache. Who, if anyone, would you go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Nobody</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Friends or family</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Pharmacist/chemist/drug store</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Doctor</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Nurse</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Internet/web</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Medical helpline</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prchach">prchach </h3>
+        
+            
+                <div>Other practitioner to first for advise/treatment if serious headache</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28a</div>
+            
+            
+                <div class="variable-meta-string"> Which if any of these types of practitioner do you think you would go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card?</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Acupuncture or acupressure</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Chinese medicine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Chiropractic or osteopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Herbal treatment or homeopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Hypnotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Massage therapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Physiotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Reflexology</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">66</td>
+                            
+                            <td>Not applicable*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="advslep">advslep </h3>
+        
+            
+                <div>Who would go to first for advise/treatment if serious sleeping problem</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28</div>
+            
+            
+                <div class="variable-meta-string"> Suppose now that you had serious sleeping problems. Who, if anyone, would you go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Nobody</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Friends or family</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Pharmacist/chemist/drug store</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Doctor</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Nurse</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Internet/web</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Medical helpline</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prcslep">prcslep </h3>
+        
+            
+                <div>Other practitioner to first for advise/treatment if serious sleeping problem</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28a</div>
+            
+            
+                <div class="variable-meta-string"> Which if any of these types of practitioner do you think you would go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card?</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Acupuncture or acupressure</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Chinese medicine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Chiropractic or osteopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Herbal treatment or homeopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Hypnotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Massage therapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Physiotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Reflexology</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">66</td>
+                            
+                            <td>Not applicable*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="advbach">advbach </h3>
+        
+            
+                <div>Who would you go to first for advise/treatment if serious backache</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28</div>
+            
+            
+                <div class="variable-meta-string"> Suppose now that you had serious backache. Who, if anyone, would you go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card.</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Nobody</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Friends or family</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Pharmacist/chemist/drug store</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Doctor</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Nurse</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Internet/web</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Medical helpline</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prcbach">prcbach </h3>
+        
+            
+                <div>Other practitioner to first for advise/treatment if serious backache</div>
+            
+            
+                <div class="variable-meta-string"> CARD 28a</div>
+            
+            
+                <div class="variable-meta-string"> Which if any of these types of practitioner do you think you would go to first for advice or treatment?</div>
+            
+            
+                <div class="variable-meta-string"> Please choose one answer from this card?</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Acupuncture or acupressure</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Chinese medicine</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Chiropractic or osteopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Herbal treatment or homeopathy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Hypnotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">6</td>
+                            
+                            <td>Massage therapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Physiotherapy</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Reflexology</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>Other practitioner</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">66</td>
+                            
+                            <td>Not applicable*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">77</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">88</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">99</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="chsrgp">chsrgp </h3>
+        
+            
+                <div>Feel that have choice in choosing regular general practitioner/doctor</div>
+            
+            
+            
+                <div class="variable-meta-string"> In choosing your regular GP, do you feel that you have...</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Enough choice</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Not enough choice</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="prfsmdc">prfsmdc </h3>
+        
+            
+                <div>Prefer same doctor for all everyday health problems</div>
+            
+            
+            
+                <div class="variable-meta-string"> Some people prefer to see the same doctor for all their everyday health problems. Others prefer to see different doctors for different everyday health problems. How about you - do you prefer to see...</div>
+            
+            
+                <div class="variable-meta-string"> READ OUT...</div>
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Same for all health problems</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Different for different health problems</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>No preference either way</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="tmcnsdc">tmcnsdc </h3>
+        
+            
+                <div>Consulted doctor/specialist/GP, how many times last 12 months</div>
+            
+            
+                <div class="variable-meta-string"> CARD 29</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, how many times in the past twelve months have you consulted a doctor for yourself? Please include contact with any doctors, including specialists and GPs.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Once or twice</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>3-5 times</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>6-10 times</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>More than 10 times</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="illcure">illcure </h3>
+        
+            
+                <div>Most illnesses cure themselves without having to visit doctor</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: Most illnesses cure themselves without having to go to a doctor.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="pplcure">pplcure </h3>
+        
+            
+                <div>People can cure themselves when suffer from illness like common cold</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: When suffering from illnesses like the common cold, people can cure themselves.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="pprlydc">pprlydc </h3>
+        
+            
+                <div>People rely too much on doctors rather than themselves to keep healthy</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: People rely too much on their doctors rather than themselves to keep healthy.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="psmdcpr">psmdcpr </h3>
+        
+            
+                <div>When people sure of medicine need, doctor should prescribe it for them</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: When people are sure about what medicine they need, their doctor should just prescribe it for them.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="follwdc">follwdc </h3>
+        
+            
+                <div>It is best to follow doctors' orders</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: It is best to follow doctors? orders.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dsplvpr">dsplvpr </h3>
+        
+            
+                <div>Generally feel disappointed when leave doctor without prescription</div>
+            
+            
+                <div class="variable-meta-string"> CARD 30</div>
+            
+            
+                <div class="variable-meta-string"> Now please use this card to show how much you agree or disagree with each of these statements: I generally feel a bit disappointed when I leave a doctor?s surgery without a prescription.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Agree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Agree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>Neither agree nor disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Disagree</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Disagree strongly</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dckptrt">dckptrt </h3>
+        
+            
+                <div>Doctors keep whole truth from patients</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: Doctors keep the whole truth from their patients.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dctreql">dctreql </h3>
+        
+            
+                <div>Regular general practitioner/doctor treat patients as equals</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: GPs treat their patients as their equals.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dcdisc">dcdisc </h3>
+        
+            
+                <div>Doctors discuss treatment with patient before they decide</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: Before doctors decide on a treatment, they discuss it with their patient.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="ptnrlcq">ptnrlcq </h3>
+        
+            
+                <div>Patients are reluctant to ask doctor questions they would like to</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: Patients are reluctant to ask their doctor all the questions they?d like to ask.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dcadmms">dcadmms </h3>
+        
+            
+                <div>Doctors are willing to admit mistakes to their patients</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: Doctors are willing to admit their mistakes to their patients.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dcdfcwr">dcdfcwr </h3>
+        
+            
+                <div>Doctors use words that patients find difficult to understand</div>
+            
+            
+                <div class="variable-meta-string"> CARD 31</div>
+            
+            
+                <div class="variable-meta-string"> Using this card, please indicate how often you think the following applies to doctors in general: Doctors use words or phrases that their patients find difficult to understand.</div>
+            
+            
+            
+        
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody class="codelist">
+                        
+                        
+                        <tr>
+                            <td class="nowrap">1</td>
+                            
+                            <td>Never or almost never</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">2</td>
+                            
+                            <td>Some of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">3</td>
+                            
+                            <td>About half the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">4</td>
+                            
+                            <td>Most of the time</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">5</td>
+                            
+                            <td>Always or almost always</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">7</td>
+                            
+                            <td>Refusal*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">8</td>
+                            
+                            <td>Don't know*</td>
+                            
+                        </tr>
+                        
+                        <tr>
+                            <td class="nowrap">9</td>
+                            
+                            <td>No answer*</td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+
+                </table>
+                
+                <p>
+                    <span> *) Missing Value </span>
+                </p>
+                
+            </div>
+            
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="dweight">dweight </h3>
+        
+            
+                <div>Design weight</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="pspwght">pspwght </h3>
+        
+            
+                <div>Post-stratification weight including design weight</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+    
+    <div>
+        <h3 id="pweight">pweight </h3>
+        
+            
+                <div>Population size weight (must be combined with dweight or pspwght)</div>
+            
+            
+            
+            
+            
+        
+        
+    </div>
+    
+</body>
+
+</html>
